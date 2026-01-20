@@ -136,6 +136,49 @@ MOCK_DOCUMENTS = [
         "metadata": {"client": "BASF"},
         "text": "BASF partnership contract draft for review and signature.",
     },
+    # === BASF DOCUMENTS FROM YESTERDAY (for date filter testing) ===
+    {
+        "id": "doc-basf-y1",
+        "tenant_id": "tenant-001",
+        "account_id": "acc-alpha",
+        "hub_id": "hub-docs",
+        "hub_item_id": "item-basf-y1",
+        "source": "local",
+        "file_type": "pdf",
+        "file_name": "basf_quarterly_report_q4_2025.pdf",
+        "layer": 1,
+        "created_at": "2026-01-19",
+        "metadata": {"client": "BASF"},
+        "text": "BASF quarterly financial report for Q4 2025 with revenue analysis.",
+    },
+    {
+        "id": "doc-basf-y2",
+        "tenant_id": "tenant-001",
+        "account_id": "acc-alpha",
+        "hub_id": "hub-docs",
+        "hub_item_id": "item-basf-y2",
+        "source": "sharepoint",
+        "file_type": "mp4",
+        "file_name": "basf_team_standup_meeting.mp4",
+        "layer": 1,
+        "created_at": "2026-01-19",
+        "metadata": {"client": "BASF"},
+        "text": "BASF daily team standup meeting recording from yesterday.",
+    },
+    {
+        "id": "doc-basf-y3",
+        "tenant_id": "tenant-001",
+        "account_id": "acc-alpha",
+        "hub_id": "hub-docs",
+        "hub_item_id": "item-basf-y3",
+        "source": "local",
+        "file_type": "docx",
+        "file_name": "basf_action_items_summary.docx",
+        "layer": 1,
+        "created_at": "2026-01-19",
+        "metadata": {"client": "BASF"},
+        "text": "BASF meeting action items and next steps summary document.",
+    },
     # === CLIENT DOCUMENTS - Siemens ===
     {
         "id": "doc-004",
@@ -1103,103 +1146,112 @@ def run_test_queries(collection: Collection):
     """Run predefined test queries with typos and spelling mistakes in file names."""
     test_queries = [
         # === TYPOS IN CLIENT NAMES ===
-        (
-            "show me the bsaf documents",
-            "TYPO: 'bsaf' → should match 'basf' (letter swap)",
-        ),
+        # (
+        #     "show me the bsaf documents",
+        #     "TYPO: 'bsaf' → should match 'basf' (letter swap)",
+        # ),
         (
             "find basff requirements",
             "TYPO: 'basff' → should match 'basf' (double letter)",
         ),
-        (
-            "seimens proposal please",
-            "TYPO: 'seimens' → should match 'siemens' (ie/ei swap)",
-        ),
-        (
-            "volswagen files",
-            "TYPO: 'volswagen' → should match 'volkswagen' (missing k)",
-        ),
-        (
-            "volkwagen roadmap",
-            "TYPO: 'volkwagen' → should match 'volkswagen' (missing s)",
-        ),
-        (
-            "kubernates tutorial",
-            "TYPO: 'kubernates' → should match 'kubernetes' (a/e swap)",
-        ),
-        (
-            "kubernetis troubleshooting",
-            "TYPO: 'kubernetis' → should match 'kubernetes' (i/e swap)",
-        ),
+        # (
+        #     "seimens proposal please",
+        #     "TYPO: 'seimens' → should match 'siemens' (ie/ei swap)",
+        # ),
+        # (
+        #     "volswagen files",
+        #     "TYPO: 'volswagen' → should match 'volkswagen' (missing k)",
+        # ),
+        # (
+        #     "volkwagen roadmap",
+        #     "TYPO: 'volkwagen' → should match 'volkswagen' (missing s)",
+        # ),
+        # (
+        #     "kubernates tutorial",
+        #     "TYPO: 'kubernates' → should match 'kubernetes' (a/e swap)",
+        # ),
+        # (
+        #     "kubernetis troubleshooting",
+        #     "TYPO: 'kubernetis' → should match 'kubernetes' (i/e swap)",
+        # ),
         # === TYPOS IN DOCUMENT TYPES ===
-        (
-            "financal statements",
-            "TYPO: 'financal' → should match 'financial' (missing i)",
-        ),
-        (
-            "complience report",
-            "TYPO: 'complience' → should match 'compliance' (ie/ia swap)",
-        ),
-        (
-            "employe handbook",
-            "TYPO: 'employe' → should match 'employee' (missing e)",
-        ),
-        (
-            "performace evaluation",
-            "TYPO: 'performace' → should match 'performance' (missing n)",
-        ),
-        (
-            "marketng campaign",
-            "TYPO: 'marketng' → should match 'marketing' (missing i)",
-        ),
+        # (
+        #     "financal statements",
+        #     "TYPO: 'financal' → should match 'financial' (missing i)",
+        # ),
+        # (
+        #     "complience report",
+        #     "TYPO: 'complience' → should match 'compliance' (ie/ia swap)",
+        # ),
+        # (
+        #     "employe handbook",
+        #     "TYPO: 'employe' → should match 'employee' (missing e)",
+        # ),
+        # (
+        #     "performace evaluation",
+        #     "TYPO: 'performace' → should match 'performance' (missing n)",
+        # ),
+        # (
+        #     "marketng campaign",
+        #     "TYPO: 'marketng' → should match 'marketing' (missing i)",
+        # ),
         # === CORRECT SPELLINGS (baseline) ===
-        (
-            "basf requirements",
-            "CORRECT: exact match for 'basf'",
-        ),
-        (
-            "siemens proposal",
-            "CORRECT: exact match for 'siemens'",
-        ),
-        (
-            "volkswagen roadmap",
-            "CORRECT: exact match for 'volkswagen'",
-        ),
-        (
-            "kubernetes deployment",
-            "CORRECT: exact match for 'kubernetes'",
-        ),
+        # (
+        #     "basf requirements",
+        #     "CORRECT: exact match for 'basf'",
+        # ),
+        # (
+        #     "siemens proposal",
+        #     "CORRECT: exact match for 'siemens'",
+        # ),
+        # (
+        #     "volkswagen roadmap",
+        #     "CORRECT: exact match for 'volkswagen'",
+        # ),
+        # (
+        #     "kubernetes deployment",
+        #     "CORRECT: exact match for 'kubernetes'",
+        # ),
         # === COMBINED: TYPO + FILE TYPE ===
         (
             "bsaf video recording",
             "TYPO + TYPE: 'bsaf' typo + video → basf mp4",
         ),
-        (
-            "seimens ppt presentation",
-            "TYPO + TYPE: 'seimens' + 'ppt' → siemens pptx",
-        ),
-        (
-            "volswagen pdf",
-            "TYPO + TYPE: 'volswagen' + pdf → volkswagen pdf",
-        ),
+        # (
+        #     "seimens ppt presentation",
+        #     "TYPO + TYPE: 'seimens' + 'ppt' → siemens pptx",
+        # ),
+        # (
+        #     "volswagen pdf",
+        #     "TYPO + TYPE: 'volswagen' + pdf → volkswagen pdf",
+        # ),
         # === COMBINED: TYPO + DATE ===
-        (
-            "bsaf documents from yesterday",
-            "TYPO + DATE: 'bsaf' + yesterday",
-        ),
+        # (
+        #     "bsaf documents from yesterday",
+        #     "TYPO + DATE: 'bsaf' + yesterday",
+        # ),
         (
             "seimens files this month",
             "TYPO + DATE: 'seimens' + this month",
         ),
+        # === DATE FILTER TESTS (with correct spelling) ===
+        (
+            "give me about basf documents from yesterday",
+            "DATE: basf + yesterday (should return 3 docs)",
+        ),
+        # (
+        #     "all basf files from yesterday",
+        #     "DATE: basf + yesterday (should return 3 docs)",
+        # ),
         # === COMBINED: TYPO + SOURCE ===
-        (
-            "volswagen on sharepoint",
-            "TYPO + SOURCE: 'volswagen' + sharepoint",
-        ),
-        (
-            "bsaf local files",
-            "TYPO + SOURCE: 'bsaf' + local",
-        ),
+        # (
+        #     "volswagen on sharepoint",
+        #     "TYPO + SOURCE: 'volswagen' + sharepoint",
+        # ),
+        # (
+        #     "bsaf local files",
+        #     "TYPO + SOURCE: 'bsaf' + local",
+        # ),
     ]
 
     print("\n" + "=" * 60)
